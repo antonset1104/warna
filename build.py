@@ -14,7 +14,7 @@ OUT = ROOT / "dist"
 SITE = "https://warna.vijeron.com"
 DATE = "2026-10-10"
 MONETAG_VERIFICATION = '<meta name="monetag" content="df9eb8a402db9fd37f4490859ed0e48b">'
-MONETAG_REVIEW_ENABLED = True
+MONETAG_REVIEW_ENABLED = False
 MONETAG_REVIEW_TAG = (
     '<script data-cfasync="false">'
     "addEventListener('DOMContentLoaded',()=>{"
@@ -132,6 +132,11 @@ def monetag_review_page() -> None:
         "<a href='https://monetag.com/privacy/' rel='noopener noreferrer'>kebijakan privasi Monetag</a>. "
         "Jangan tekan tombol bila Anda tidak ingin memuat iklan.</p>"
         "<button id='monetag-review-start' type='button'>Muat iklan untuk uji</button>"
+        "</section>"
+    ) if MONETAG_REVIEW_ENABLED else (
+        "<section class='wrap info-page' aria-label='Uji iklan Monetag'>"
+        "<h1>Uji iklan dinonaktifkan</h1>"
+        "<p>Format iklan ini sedang ditinjau dan tidak dimuat pada halaman ini.</p>"
         "</section>"
     )
     write("uji-iklan-monetag/index.html", review_head + body.replace("<main", notice + "<main", 1))
