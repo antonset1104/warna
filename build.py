@@ -14,12 +14,17 @@ OUT = ROOT / "dist"
 SITE = "https://warna.vijeron.com"
 DATE = "2026-10-10"
 MONETAG_VERIFICATION = '<meta name="monetag" content="df9eb8a402db9fd37f4490859ed0e48b">'
-MONETAG_REVIEW_ENABLED = False
+MONETAG_REVIEW_ENABLED = True
 MONETAG_REVIEW_TAG = (
     '<script data-cfasync="false">'
-    "if(location.hostname==='warna.vijeron.com'&&new URLSearchParams(location.search).get('monetag_review')==='1'){"
-    "(function(s){s.dataset.zone='12175110',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))"
-    "}</script>"
+    "addEventListener('DOMContentLoaded',()=>{"
+    "const button=document.getElementById('monetag-review-start');"
+    "if(location.hostname!=='warna.vijeron.com'||!button)return;"
+    "button.addEventListener('click',()=>{button.disabled=true;"
+    "const script=document.createElement('script');script.dataset.zone='12175110';"
+    "script.src='https://nap5k.com/tag.min.js';script.async=true;"
+    "document.head.appendChild(script);},{once:true});"
+    "});</script>"
 )
 URLS: list[str] = []
 
@@ -118,7 +123,18 @@ def monetag_review_page() -> None:
         + (MONETAG_REVIEW_TAG if MONETAG_REVIEW_ENABLED else ""),
         1,
     )
-    write("uji-iklan-monetag/index.html", review_head + body)
+    notice = (
+        "<section class='wrap info-page' aria-label='Uji iklan Monetag'>"
+        "<h1>Uji iklan Monetag</h1>"
+        "<p>Halaman ini dipakai untuk memeriksa tampilan iklan In-Page Push. "
+        "Menekan tombol berikut memuat skrip Monetag dari pihak ketiga; "
+        "alamat IP dan data perangkat dapat diproses menurut "
+        "<a href='https://monetag.com/privacy/' rel='noopener noreferrer'>kebijakan privasi Monetag</a>. "
+        "Jangan tekan tombol bila Anda tidak ingin memuat iklan.</p>"
+        "<button id='monetag-review-start' type='button'>Muat iklan untuk uji</button>"
+        "</section>"
+    )
+    write("uji-iklan-monetag/index.html", review_head + body.replace("<main", notice + "<main", 1))
 
 def main() -> None:
     if OUT.exists(): shutil.rmtree(OUT)
