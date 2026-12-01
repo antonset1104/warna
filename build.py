@@ -1,7 +1,7 @@
 """Build Warna Terukur: a bilingual color literacy site and browser-only tools."""
 from __future__ import annotations
 
-ADS_LOADER = '<script defer src="https://vijeron.com/assets/vijeron-ads.js"></script>'
+ADS_LOADER = ''
 import html
 import json
 import shutil
@@ -49,7 +49,7 @@ def record(lang: str, suffix: str = "") -> None: URLS.append(SITE + route(lang, 
 
 def head(lang: str, suffix: str, title: str, description: str, kind="WebPage", ads=True) -> str:
     url = SITE + route(lang, suffix)
-    monetag_verification = MONETAG_VERIFICATION if lang == "id" and not suffix else ""
+    monetag_verification = MONETAG_VERIFICATION if lang in {"id", "en"} and not suffix else ""
     hreflang = "".join(f"<link rel='alternate' hreflang='{l}' href='{esc(SITE + route(l, suffix))}'>" for l in ("id", "en"))
     hreflang += f"<link rel='alternate' hreflang='x-default' href='{SITE + route('id', suffix)}'>"
     schema = {"@context":"https://schema.org","@type":kind,"name":title,"description":description,"url":url,"inLanguage":lang,"datePublished":DATE,"dateModified":DATE,"author":{"@type":"Organization","name":"Vijeron","url":"https://vijeron.com/"},"publisher":{"@type":"Organization","name":"Vijeron","url":"https://vijeron.com/"},"isPartOf":{"@type":"WebSite","name":"Warna Terukur | Vijeron","url":SITE+"/"}}
