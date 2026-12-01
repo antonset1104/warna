@@ -40,7 +40,7 @@ T = {
 }
 
 def esc(value: object) -> str: return html.escape(str(value), quote=True)
-def route(lang: str, suffix: str = "") -> str: return ("/en/" if lang == "en" else "/") + suffix
+def route(lang: str, suffix: str = "") -> str: return f"/{lang}/" + suffix
 def write(path: str, content: str) -> None:
     dest = OUT / path.lstrip("/")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -150,6 +150,8 @@ def main() -> None:
         for index,guide in enumerate(GUIDES): guide_page(lang,guide,index)
         for kind in ("kontras-warna","variasi-warna"): tool_page(lang,kind)
         for kind in ("metode","tentang","privasi"): info_page(lang,kind)
+    # The zone Worker resolves /id/... from legacy root assets; keep both physical paths.
+    shutil.copytree(OUT / "id", OUT, dirs_exist_ok=True)
     monetag_review_page()
     write("404.html","<!doctype html><html lang='id'><meta charset='utf-8'><title>Halaman tidak ditemukan | Vijeron</title><link rel='stylesheet' href='/assets/site.css'><main class='wrap info-page'><h1>Halaman tidak ditemukan</h1><p>Kembali ke <a href='/'>Warna Terukur</a>.</p></main></html>")
     write("robots.txt",f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")

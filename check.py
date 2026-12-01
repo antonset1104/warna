@@ -43,9 +43,10 @@ def main():
         page=Page(); page.feed(source)
         assert page.lang in ('id','en') and page.h1==page.main==1,url
         assert page.meta['canonical']==url and len(page.meta['description'])>50,url
-        assert page.alternates=={'id':SITE+'/'+path.removeprefix('/en/') if page.lang=='en' else url,
-                                 'en':SITE+('/en/'+path.lstrip('/') if page.lang=='id' else path),
-                                 'x-default':SITE+'/'+path.removeprefix('/en/') if page.lang=='en' else url},url
+        suffix=path.removeprefix('/en/').removeprefix('/id/')
+        assert page.alternates=={'id':SITE+'/id/'+suffix,
+                                 'en':SITE+'/en/'+suffix,
+                                 'x-default':SITE+'/id/'+suffix},url
         assert len(page.schemas)==1 and page.schemas[0]['url']==url,url
         if '/panduan/' in path: assert page.schemas[0]['@type']=='Article'
         if '/alat/' in path:
